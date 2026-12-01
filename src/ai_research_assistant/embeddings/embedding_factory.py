@@ -19,5 +19,6 @@ class EmbeddingFactory:
             return APIEmbedding(
                 model=config.model, base_url=config.api_base_url,
                 api_key_env_var=config.api_key_env_var, dimension=config.dimension,
+                batch_size=config.batch_size,
             )
         raise ValueError(f"Unsupported embedding provider: {config.provider}")
