@@ -15,6 +15,9 @@ logging:
 chunking:
   chunk_size: 350
   chunk_overlap: 50
+  # Tokenizer used only to COUNT tokens when sizing chunks. It must be a public
+  # Hugging Face repo, and it need not match the embedding model.
+  tokenizer: nvidia/llama-nemotron-embed-vl-1b-v2
 
 #embeddings:
 #  provider: huggingface

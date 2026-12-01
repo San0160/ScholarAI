@@ -12,7 +12,9 @@ class ConfigurationManager:
         return ChunkingConfig(
             chunk_size=self.config.chunking.chunk_size,
             chunk_overlap=self.config.chunking.chunk_overlap,
-            embedding_model=self.config.embeddings.model,
+            # Falls back to the embedding model's name when no tokenizer is set. Hosted
+            # embedding models often have no public Hugging Face repo to load.
+            embedding_model=self.config.chunking.get("tokenizer") or self.config.embeddings.model,
         )
 
     def get_embedding_config(self) -> EmbeddingConfig:
